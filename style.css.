@@ -1,0 +1,69 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #090712;
+  --card: #151122;
+  --purple: #9747ff;
+  --light-purple: #c18aff;
+  --text: #ffffff;
+  --muted: #aaa2ba;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #100c1c;
+  border-bottom: 1px solid #332346;
+}
+
+.logo {
+  letter-spacing: 1px;
+  text-shadow: 0 0 15px #9747ff;
+}
+
+.hero h1 {
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.studio {
+  box-shadow: 0 10px 45px #00000070;
+  transition: transform 0.3s ease;
+}
+
+.studio:hover {
+  transform: translateY(-3px);
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 10px #9747ff55;
+}
+
+button {
+  transition: 0.3s ease;
+  box-shadow: 0 5px 20px #9747ff35;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 25px #9747ff80;
+}
+
+footer {
+  font-size: 13px;
+}
