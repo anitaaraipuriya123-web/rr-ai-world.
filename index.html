@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090712">
+  <title>RR AI WORLD - AI Video Creator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #090712;
+      color: white;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 7%;
+      border-bottom: 1px solid #29223d;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #b68aff;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 75px 20px 35px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 7vw, 60px);
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: #ae80ff;
+    }
+
+    .hero p {
+      color: #b7b0c8;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .studio {
+      max-width: 760px;
+      margin: 20px auto 60px;
+      padding: 25px;
+      background: #151122;
+      border: 1px solid #382954;
+      border-radius: 18px;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 9px;
+      font-weight: bold;
+    }
+
+    textarea, select, input {
+      width: 100%;
+      padding: 14px;
+      background: #0d0a18;
+      color: white;
+      border: 1px solid #413354;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .settings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      margin-top: 22px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg,#7442df,#bd70ff);
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: .9;
+    }
+
+    #status {
+      text-align: center;
+      color: #c9a5ff;
+      margin-top: 18px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #898297;
+      border-top: 1px solid #29223d;
+    }
+
+    @media(max-width:550px) {
+      header { padding: 18px 5%; }
+      .studio { margin: 15px; padding: 18px; }
+      .settings { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">✦ RR AI WORLD</div>
+  </header>
+
+  <section class="hero">
+    <h1>Create Videos with <span>AI</span></h1>
+    <p>Turn your imagination into amazing videos.<br>
+    Your creative world starts here.</p>
+  </section>
+
+  <main class="studio">
+    <h2>AI Video Studio</h2>
+
+    <label for="prompt">Describe your video</label>
+    <textarea id="prompt"
+      placeholder="Describe the video you want to create..."></textarea>
+
+    <label for="image">Upload an image (optional)</label>
+    <input type="file" id="image" accept="image/*">
+
+    <div class="settings">
+      <div>
+        <label for="duration">Video Duration</label>
+        <select id="duration">
+          <option value="5">5 seconds</option>
+          <option value="10">10 seconds</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="ratio">Aspect Ratio</label>
+        <select id="ratio">
+          <option value="16:9">Landscape (16:9)</option>
+          <option value="9:16">Portrait (9:16)</option>
+          <option value="1:1">Square (1:1)</option>
+        </select>
+      </div>
+    </div>
+
+    <button onclick="generateVideo()">✦ Generate Video</button>
+
+    <p id="status">Ready to create your next video.</p>
+  </main>
+
+  <footer>
+    © 2026 RR AI WORLD | All Rights Reserved
+  </footer>
+
+  <script>
+    function generateVideo() {
+      const prompt = document.getElementById("prompt").value.trim();
+      const status = document.getElementById("status");
+
+      if (!prompt) {
+        status.textContent = "Please enter a video description first.";
+        return;
+      }
+
+      status.textContent =
+        "Website interface ready. AI generation will be connected in a later step.";
+    }
+  </script>
+
+</body>
+</html>
